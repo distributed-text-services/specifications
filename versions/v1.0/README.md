@@ -988,7 +988,7 @@ The client wants to retrieve an array of `CitableUnit`s that are part of the `Re
       "level": 1,
       "parent": null,
       "citeType": "Chapter",
-      "dublinCore": [{
+      "dublinCore": {
         "title": [{
           "lang": "en",
           "value": "Chapter 2: Jonathan Harker's Journal - Continued"
