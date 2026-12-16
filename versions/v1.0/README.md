@@ -480,7 +480,7 @@ Although, this is optional, the expansion of `@type:Resource`'s metadata is advi
 
 #### Child Resource
 
-This example is a child Resource, i.e. a document composed of passages of readable text. The response includes fields which identify the urls for the other 2 DTS api endpoints for further exploration of this Resource: the Navigation endpoint (`navigation`) for accessing the document's citation tree and the Document endpoint (`document`) for retrieval of the entire Resource (i.e the full document itself). It also includes an optional `download` property which provides a URL to download the document's text.
+This example is a child Resource, i.e. a document composed of passages of readable text. The response includes fields which identify the urls for the other 2 DTS api endpoints for further exploration of this Resource: the Navigation endpoint (`navigation`) for accessing the document's citation tree and the Document endpoint (`document`) for retrieval of the entire Resource (i.e. the full document itself). It also includes an optional `download` property which provides a URL to download the document's text.
 
 ##### Example Request 1
 
