@@ -988,7 +988,7 @@ The client wants to retrieve an array of `CitableUnit`s that are part of the `Re
       "level": 1,
       "parent": null,
       "citeType": "Chapter",
-      "dublinCore": [{
+      "dublinCore": {
         "title": [{
           "lang": "en",
           "value": "Chapter 2: Jonathan Harker's Journal - Continued"
@@ -2049,8 +2049,8 @@ The Document endpoint supports the following query parameters:
 | Name | Type | Description                              | Methods | Constraints |
 |------|------ | ------------------------------------|---------| ----------- |
 | resource   | URI | The unique identifier for the `Resource` whose tree or subtree must be returned |  GET    | Required |
-| ref | string | The string identifier of a single node in the `CitationTree` for the `Resource`, used as the root for the sub-tree to be reconstructed. | GET    | NOT used with `start` and `end` |
-| start | string | The string identifier of a node in the `CitationTree` for the `Resource`, used as the starting point for a range that serves as the reference point for the query. This parameter is inclusive, so the starting point is considered part of the sub-tree to be returned. | GET | NOT used if a `ref` is specified, requires `end` as well |
+| ref | string | The string identifier of a single node in the `CitationTree` for the `Resource`, used as the root for the subtree to be reconstructed. | GET    | NOT used with `start` and `end` |
+| start | string | The string identifier of a node in the `CitationTree` for the `Resource`, used as the starting point for a range that serves as the reference point for the query. This parameter is inclusive, so the starting point is considered part of the subtree to be returned. | GET | NOT used if a `ref` is specified, requires `end` as well |
 | end |  string | The string identifier of a node in the `CitationTree` for the `Resource`, used as the ending point for a range that serves as the reference point for the query. This parameter is inclusive, so the supplied ending point is considered part of the specified range. | GET | NOT used if a `ref` is specified, requires `start` as well |
 | tree | string | The string identifier for a `CitationTree` of the `Resource`. | GET | NOT used to query the default `CitationTree` |
 | mediaType | string | The string identifier for the media-type the resource must be returned in | GET | |
@@ -2080,13 +2080,13 @@ Some combination of query parameters and their values **MUST** produce 4xx HTTP 
 
 ##### TEI as a major format for the Document endpoint
 
-`Document` endpoint **SHOULD** return textual data in an XML format compliant with the Text Encoding Initiative (TEI) guidelines (`application/tei+xml` response format). The XML **MUST** be well formed and **SHOULD** be valid. XML/TEI **SHOULD** be the default response media-type.
+`Document` endpoint **SHOULD** return textual data in an XML format compliant with the Text Encoding Initiative (TEI) guidelines (`application/tei+xml` response format). The XML **MUST** be well-formed and **SHOULD** be valid. XML/TEI **SHOULD** be the default response media-type.
 
 `Document` endpoint **MAY** not implement TEI media-type.
 
 `Document` endpoints **MAY** return requested data in as many other formats as the content provider wishes.
 
-##### XML/TEI encoding and sub-tree representation
+##### XML/TEI encoding and subtree representation
 
 The root node of the XML response **MUST** be the `<TEI>` root element of the namespace `http://www.tei-c.org/ns/1.0`. So a response would normally look like this:
 
@@ -2108,7 +2108,7 @@ If the data to be returned is not a complete document, but a chunk using either 
 </TEI>
 ```
 
-There is no limitation as to what can be contained by `<dts:wrapper>` or if its siblings can be provided as long as they are well formed and valid.
+There is no limitation as to what can be contained by `<dts:wrapper>` or if its siblings can be provided as long as they are well-formed and valid.
 
 The only limiting factor is that `<dts:wrapper>` **MUST** contain the requested textual data. This permits an implementation to return contextual material elsewhere within the root `TEI` node alongside the requested fragment.
 
